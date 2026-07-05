@@ -1,0 +1,43 @@
+@import "open-props/style";
+@import "open-props/normalize";
+
+:root {
+	/* Base palette — will be replaced with dark sci-fi tokens in Phase 0 */
+	--cav-primary: #1a1a1a;
+	--cav-surface: #faf7f5;
+	--cav-surface-raised: #ffffff;
+	--cav-text: #1a1a1a;
+	--cav-text-muted: #6b6b6b;
+	--cav-border: #e2dcd7;
+
+	/* Spacing */
+	--space-xs: var(--size-1);
+	--space-sm: var(--size-2);
+	--space-md: var(--size-3);
+	--space-lg: var(--size-4);
+	--space-xl: var(--size-6);
+
+	/* Typography */
+	--font-body: 'IBM Plex Mono', ui-monospace, monospace;
+	--font-heading: 'IBM Plex Mono', ui-monospace, monospace;
+	--text-sm: var(--font-size-0);
+	--text-base: var(--font-size-1);
+	--text-lg: var(--font-size-2);
+	--text-xl: var(--font-size-3);
+
+	/* Radii */
+	--radius-sm: var(--radius-2);
+	--radius-md: var(--radius-3);
+	--radius-lg: var(--radius-4);
+
+	/* Shadows */
+	--shadow-sm: var(--shadow-1);
+	--shadow-md: var(--shadow-3);
+	--shadow-lg: var(--shadow-5);
+}
+
+body {
+	font-family: var(--font-body);
+	background-color: var(--cav-surface);
+	color: var(--cav-text);
+}

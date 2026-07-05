@@ -1,0 +1,7 @@
+{
+  "baseLocale": "uk",
+  "adapter": "none",
+  "generateOnlyTypes": false,
+  "outputPath": "./src/i18n",
+  "loadLocalesAsync": false
+}
