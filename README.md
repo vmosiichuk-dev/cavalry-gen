@@ -1,6 +1,6 @@
 # Cavalry Generator
 
-A web-based generator for the Ukrainian tabletop RPG **Cavalry** (Кавалерія) by Oleksandr Trifin / M87 Games.
+A web-based generator for the Ukrainian tabletop RPG **Cavalry** (Кавалерія) by Alexander Trifan.
 
 ## Status
 Work in progress — POC phase. Currently building the Spectre generator.
@@ -27,6 +27,3 @@ pnpm run dev
 - `pnpm run lint` — Lint
 - `pnpm run lint:fix` — Lint and fix
 - `pnpm run format` — Format
-
-## License
-MIT
