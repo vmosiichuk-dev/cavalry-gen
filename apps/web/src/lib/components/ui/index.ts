@@ -1,5 +1,25 @@
-// TODO: UI component wrappers for bits-ui primitives.
-// Export: Button, Dialog, Select, Tabs, etc.
-// All styled with Open Props tokens + scoped CSS.
-//
-// See docs/01-TECHNICAL-DESIGN.md §9.3
+export { default as AlertModal } from './AlertModal.svelte';
+export { default as Astrolabe } from './Astrolabe.svelte';
+export { default as AstrolabePair } from './AstrolabePair.svelte';
+export { default as Button } from './Button.svelte';
+export { default as Counter } from './Counter.svelte';
+export { default as DataField } from './DataField.svelte';
+export { default as FieldResult } from './FieldResult.svelte';
+export { default as HexStat } from './HexStat.svelte';
+export { default as ImageCropModal } from './ImageCropModal.svelte';
+export { default as Kicker } from './Kicker.svelte';
+export { default as MemoryCard } from './MemoryCard.svelte';
+export { default as NotchedStat } from './NotchedStat.svelte';
+export { default as Panel } from './Panel.svelte';
+export { default as PanelHeader } from './PanelHeader.svelte';
+export { default as ParamCard } from './ParamCard.svelte';
+export type { PickOption } from './PickField.svelte';
+export { default as PickField } from './PickField.svelte';
+export { default as PortraitCarousel } from './PortraitCarousel.svelte';
+export { default as Sigil } from './Sigil.svelte';
+export { default as SlotBar } from './SlotBar.svelte';
+export { default as StatCard } from './StatCard.svelte';
+export type { TabItem } from './TabCard.svelte';
+export { default as TabCard } from './TabCard.svelte';
+export { default as TextField } from './TextField.svelte';
+export { default as Toast } from './Toast.svelte';

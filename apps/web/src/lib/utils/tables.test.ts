@@ -1,25 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { lookupD66, lookupD20, lookupD6 } from './tables.js';
+import { lookupD6, lookupD20, lookupDiceRoll } from './tables.js';
 
 describe('table lookup utilities', () => {
-	describe('lookupD66', () => {
-		it('finds entry by exact range match', () => {
-			const table = [{ range: [11, 16] as [number, number], key: 'culture.11_16' }];
-			const result = lookupD66(table, 13);
-			expect(result).not.toBeNull();
-			expect(result?.key).toBe('culture.11_16');
-		});
-
+	describe('lookupDiceRoll', () => {
 		it('finds entry by exact value match', () => {
-			const table = [{ range: 61, key: 'culture.61' }];
-			const result = lookupD66(table, 61);
+			const table = [{ value: 61, key: 'culture.61' }];
+			const result = lookupDiceRoll(table, 61);
 			expect(result).not.toBeNull();
 			expect(result?.key).toBe('culture.61');
 		});
 
 		it('returns null when no match', () => {
-			const table = [{ range: [11, 16] as [number, number], key: 'culture.11_16' }];
-			const result = lookupD66(table, 99);
+			const table = [{ value: 11 as number, key: 'culture.11' }];
+			const result = lookupDiceRoll(table, 99);
 			expect(result).toBeNull();
 		});
 	});

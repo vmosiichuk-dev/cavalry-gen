@@ -6,12 +6,12 @@ A web-based generator for the Ukrainian tabletop RPG **Cavalry** (Кавалер
 Work in progress — POC phase. Currently building the Spectre generator.
 
 ## Stack
-- SvelteKit 5 (runes) + Vite 8
+- Svelte 5 (runes) + SvelteKit 3 + Vite 8
 - TypeScript 6.x
 - pnpm workspaces + Turbo
 - Biome (lint/format)
-- Vitest + happy-dom (testing)
-- typesafe-i18n (Ukrainian base locale)
+- Vitest (testing)
+- Hardcoded Ukrainian UI text (no i18n runtime)
 - pdfmake (client-side PDF generation)
 
 ## Development

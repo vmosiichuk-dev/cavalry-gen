@@ -1,15 +1,10 @@
 <script lang="ts">
-import '../app.css';
+	import '../app.css';
+	import { AppShell } from '$lib/components/layout/index.js';
+
+	let { children } = $props();
 </script>
 
-<div class="app">
-  <slot />
-</div>
-
-<style>
-  .app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-</style>
+<AppShell>
+	{@render children()}
+</AppShell>

@@ -1,9 +1,14 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab",
 		"lineWidth": 100
+	},
+	"html": {
+		"formatter": {
+			"indentScriptAndStyle": true
+		}
 	},
 	"linter": {
 		"enabled": true,
@@ -37,6 +42,29 @@
 			"trailingCommas": "es5"
 		}
 	},
+	"overrides": [
+		{
+			"includes": ["**/*.svelte"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUnusedVariables": "off",
+						"noUnusedImports": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": ["**/*.css"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noInvalidDirectionInLinearGradient": "off"
+					}
+				}
+			}
+		}
+	],
 	"files": {
 		"includes": [
 			"**",
@@ -45,8 +73,9 @@
 			"!!**/.vercel",
 			"!!**/.turbo",
 			"!!**/dist",
-
-			"!!**/pnpm-lock.yaml"
+			"!!**/pnpm-lock.yaml",
+			"!!docs/cavalry-generator-ui",
+			"!!docs/cavalry-generator-ui-2"
 		],
 		"ignoreUnknown": true
 	}

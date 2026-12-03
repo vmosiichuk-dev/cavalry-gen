@@ -2,13 +2,50 @@
 @import "open-props/normalize";
 
 :root {
-	/* Base palette — will be replaced with dark sci-fi tokens in Phase 0 */
-	--cav-primary: #1a1a1a;
-	--cav-surface: #faf7f5;
-	--cav-surface-raised: #ffffff;
-	--cav-text: #1a1a1a;
-	--cav-text-muted: #6b6b6b;
-	--cav-border: #e2dcd7;
+	color-scheme: dark;
+
+	/* Font families */
+	--font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+	/* Core oklch palette */
+	--background: oklch(0.16 0.008 70); /* usages: 7 */
+	--foreground: oklch(0.9 0.012 85); /* usages: 62 */
+	--card: oklch(0.205 0.009 68); /* usages: 19 */
+	--popover: oklch(0.19 0.009 68); /* usages: 4 */
+	--primary-foreground: oklch(0.16 0.01 70); /* usages: 4 */
+	--secondary: oklch(0.26 0.009 68); /* usages: 18 */
+	--muted-foreground: oklch(0.62 0.015 82); /* usages: 92 */
+	--accent-foreground: oklch(0.9 0.012 85); /* usages: 2 */
+	--destructive: oklch(0.62 0.17 42); /* usages: 1 */
+	--border: oklch(0.72 0.05 78 / 16%); /* usages: 74 */
+	--gold: oklch(0.74 0.1 80); /* usages: 123 */
+	--gold-dim: oklch(0.58 0.07 76); /* usages: 44 */
+	--rust: oklch(0.62 0.17 42); /* usages: 25 */
+	--gradient-gold: linear-gradient(to bottom right var(--gradient-space), #bc8846, #ffa751);
+
+	/* Slot bar */
+	--slot-bar-border: oklch(0.74 0.1 80 / 0.15); /* usages: 1 */
+	--slot-bar-fill: rgba(22, 20, 18, 0.7); /* usages: 1 */
+	--slot-bar-over: tomato; /* usages: 1 */
+	--slot-bar-over-after: firebrick; /* usages: 1 */
+	--slot-bar-filled-glow: oklch(0.74 0.14 80 / 0.6); /* usages: 1 */
+	--slot-bar-over-glow: oklch(0.62 0.2 42 / 0.65); /* usages: 1 */
+	--slot-bar-overload-bg: rgba(22, 20, 18, 0.8); /* usages: 1 */
+	--slot-bar-overload-gradient-start: oklch(0.55 0.15 42); /* usages: 1 */
+	--slot-bar-overload-gradient-end: oklch(0.62 0.17 42); /* usages: 1 */
+
+	/* Radius */
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.875rem;
+	--radius-2xl: 1.125rem;
+
+	/* Shadows */
+	--shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+	--shadow-md: 0 4px 12px oklch(0 0 0 / 0.4);
+	--shadow-lg: 0 8px 24px oklch(0 0 0 / 0.5);
 
 	/* Spacing */
 	--space-xs: var(--size-1);
@@ -17,27 +54,456 @@
 	--space-lg: var(--size-4);
 	--space-xl: var(--size-6);
 
-	/* Typography */
-	--font-body: 'IBM Plex Mono', ui-monospace, monospace;
-	--font-heading: 'IBM Plex Mono', ui-monospace, monospace;
+	/* Typography scale */
+	--text-md: 0.875rem;
 	--text-sm: var(--font-size-0);
 	--text-base: var(--font-size-1);
 	--text-lg: var(--font-size-2);
 	--text-xl: var(--font-size-3);
+	--text-2xl: var(--font-size-4);
+	--text-3xl: var(--font-size-5);
+	--text-4xl: 2.25rem;
 
-	/* Radii */
-	--radius-sm: var(--radius-2);
-	--radius-md: var(--radius-3);
-	--radius-lg: var(--radius-4);
+	/* Legacy aliases — migrate components gradually */
+	--cav-bg-base: var(--background);
+	--cav-bg-surface: var(--card);
+	--cav-bg-elevated: var(--secondary);
+	--cav-primary: var(--gold);
+	--cav-accent: var(--gold);
+	--cav-text: var(--foreground);
+	--cav-text-muted: var(--muted-foreground);
+	--cav-border: var(--border);
+	--cav-glow: oklch(0.74 0.1 80 / 0.3); /* usages: 4 */
+	--cav-warning: var(--rust);
+	--cav-error: var(--destructive);
+	--cav-surface-raised: var(--popover);
 
-	/* Shadows */
-	--shadow-sm: var(--shadow-1);
-	--shadow-md: var(--shadow-3);
-	--shadow-lg: var(--shadow-5);
+	/* Open Props mapped variables */
+	--brown-2: #e0cab7; /* usages: 7 */
+	--color-12: oklch(
+		35% calc(var(--palette-chroma) * 0.15)
+			calc(var(--palette-hue) + var(--palette-hue-rotate-by) * 11)
+	); /* usages: 5 */
+	--gradient-23: linear-gradient(to bottom right var(--gradient-space), #536976, #292e49);
+	--sand-10: #38352d; /* usages: 2 */
+	--gradient-space: in oklab;
+	--gradient-6: conic-gradient(from -90deg at top left var(--gradient-space), #000, #fff);
+	/* Backgrounds */
+	--bg-base: rgba(22, 20, 18, 1); /* usages: 12 */
+	--bg-base-70: rgba(22, 20, 18, 0.7); /* usages: 2 */
+	--bg-base-80: rgba(22, 20, 18, 0.8); /* usages: 8 */
+	--bg-base-90: rgba(22, 20, 18, 0.9); /* usages: 4 */
+	--bg-base-95: rgba(22, 20, 18, 0.95); /* usages: 3 */
+	--bg-base-96: rgba(22, 20, 18, 0.96); /* usages: 1 */
+	--bg-panel: rgba(50, 46, 38, 1); /* usages: 1 */
+	--bg-root: rgb(13, 9, 3); /* usages: 1 */
+	--bg-umber: rgba(24, 17, 11, 1); /* usages: 3 */
+
+	/* Black alphas */
+	--black-14: oklch(0 0 0 / 0.14); /* usages: 2 */
+	--black-20: oklch(0 0 0 / 0.2); /* usages: 2 */
+	--black-35: rgba(0, 0, 0, 0.35); /* usages: 1 */
+	--black-40: rgba(0, 0, 0, 0.4); /* usages: 2 */
+	--black-50: oklch(0 0 0 / 0.5); /* usages: 4 */
+	--black-60: rgba(0, 0, 0, 0.6); /* usages: 1 */
+
+	/* Gear accents */
+	--gear-cyan: #456c73; /* usages: 1 */
+	--gear-cyan-alpha: #456c7340; /* usages: 1 */
+	--gear-green: #457759; /* usages: 1 */
+	--gear-green-alpha: #45775940; /* usages: 1 */
+	--gear-red: #934040; /* usages: 1 */
+	--gear-red-alpha: #93404040; /* usages: 1 */
+	--gear-stone-alpha: #b6b3af61; /* usages: 1 */
+	--gear-umber-alpha: #7d470080; /* usages: 1 */
+
+	/* Reroll / steel accents */
+	--reroll-hover-border: #464e57; /* usages: 2 */
+
+	/* Ticks / brass */
+	--bar-tick-dark: rgba(93, 72, 24, 0.66); /* usages: 1 */
+	--bar-tick-light: rgba(143, 126, 87, 0.31); /* usages: 1 */
+	--brass: rgba(149, 127, 89, 1); /* usages: 1 */
+	--brass-alpha: rgba(149, 127, 89, 0.25); /* usages: 1 */
+
+	/* Gold tints */
+	--amber: oklch(0.76 0.18 45); /* usages: 9 */
+	--gold-15: oklch(0.74 0.1 80 / 0.15); /* usages: 4 */
+	--gold-35: oklch(0.74 0.1 80 / 0.35); /* usages: 5 */
+	--gold-40: oklch(0.74 0.1 80 / 0.4); /* usages: 4 */
+	--gold-70: oklch(0.7 0.1 78); /* usages: 6 */
+	--gold-72-25: oklch(0.72 0.1 78 / 0.25); /* usages: 8 */
+	--gold-72-30: oklch(0.72 0.1 78 / 0.3); /* usages: 2 */
+	--gold-72-40: oklch(0.72 0.1 78 / 0.4); /* usages: 8 */
+	--gold-72-50: oklch(0.72 0.1 78 / 0.5); /* usages: 13 */
+	--gold-72-8: oklch(0.72 0.1 78 / 0.08); /* usages: 2 */
+	--gold-76-50: oklch(0.76 0.12 78 / 0.5); /* usages: 1 */
+	--gold-bloom-60: oklch(0.74 0.14 80 / 0.6); /* usages: 1 */
+	--gold-border-16: oklch(0.72 0.05 78 / 0.16); /* usages: 11 */
+	--gold-dark: oklch(0.52 0.07 72); /* usages: 6 */
+	--gold-glow-40: oklch(0.74 0.12 80 / 0.4); /* usages: 1 */
+	--gold-glow-55: oklch(0.74 0.12 80 / 0.55); /* usages: 10 */
+	--gold-glow-60: oklch(0.74 0.12 80 / 0.6); /* usages: 1 */
+	--gold-light: oklch(0.82 0.1 84); /* usages: 6 */
+
+	/* Warm glows */
+	--warm-15: oklch(0.65 0.08 85 / 0.15); /* usages: 2 */
+	--warm-20: oklch(0.65 0.08 85 / 0.2); /* usages: 11 */
+	--warm-35: oklch(0.65 0.08 85 / 0.35); /* usages: 5 */
+
+	/* Surface tints */
+	--surface-10-70: oklch(0.1 0.005 70 / 0.7); /* usages: 3 */
+	--surface-18-95: oklch(0.18 0.008 68 / 0.95); /* usages: 3 */
+	--surface-21-70: oklch(0.205 0.009 68 / 0.7); /* usages: 2 */
+	--surface-26-30: oklch(0.26 0.009 68 / 0.3); /* usages: 4 */
+	--surface-26-40: oklch(0.26 0.009 68 / 0.4); /* usages: 7 */
+	--surface-26-60: oklch(0.26 0.009 68 / 0.6); /* usages: 2 */
+
+	/* Rust tints */
+	--rust-30: oklch(0.62 0.17 42 / 0.3); /* usages: 2 */
+	--rust-40: oklch(0.62 0.17 42 / 0.4); /* usages: 2 */
+	--rust-50: oklch(0.62 0.17 42 / 0.5); /* usages: 4 */
+	--rust-8: oklch(0.62 0.17 42 / 0.08); /* usages: 4 */
+	--rust-bloom-65: oklch(0.62 0.2 42 / 0.65); /* usages: 1 */
+	--rust-deep: oklch(0.55 0.15 42); /* usages: 1 */
+	--rust-light: oklch(0.75 0.16 42); /* usages: 2 */
+
+	/* Moss tints */
+	--moss-4-25: oklch(0.04 0.02 145 / 0.25); /* usages: 2 */
+	--moss-8-80: oklch(0.08 0.02 145 / 0.8); /* usages: 2 */
+}
+
+/* Mobile-only deployment: the app is a centred 404x874 "phone" frame.
+   All desktop @media rules are disabled (see commented blocks in components). */
+html {
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--background);
 }
 
 body {
-	font-family: var(--font-body);
-	background-color: var(--cav-surface);
-	color: var(--cav-text);
+	position: relative;
+	width: 100%;
+	max-width: 404px;
+	height: 100%;
+	min-height: 0; /* overrides open-props normalize's min-block-size: 100% */
+	max-height: 874px;
+	overflow: hidden;
+	border: 1px solid var(--cav-border);
+	border-radius: 6px;
+	/* Creates a containing block for position:fixed descendants (mobile nav,
+	   modals, dice overlay) so they stay inside the frame, not the viewport. */
+	transform: translateZ(0);
+	font-family: var(--font-sans);
+	background-color: var(--background);
+	color: var(--foreground);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Reserve the scrollbar gutter permanently so the frame's content width does
+   not shift between scrollable and non-scrollable pages. A thin bar keeps the
+   scroll affordance without the full 15px classic scrollbar; the browser's
+   default scrollbar colours are left untouched. */
+.app-shell {
+	scrollbar-gutter: stable;
+	scrollbar-width: thin;
+	overscroll-behavior: contain;
+}
+
+/* Safari / older WebKit fallback (ignored by Chromium 121+ when
+   scrollbar-width is set). Width only — no custom colours. */
+.app-shell::-webkit-scrollbar {
+	width: 4px;
+}
+
+/* Disable double-tap-to-zoom (and the legacy 300ms click delay) on real touch
+   devices. Note: Firefox DevTools' "touch simulation" still emits duplicate
+   click events — that is a DevTools bug, not something CSS can correct. */
+button,
+[role="button"],
+.cav-btn,
+.btn-primary,
+.btn-secondary {
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.clip-trapezoid {
+	clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.clip-notch {
+	clip-path: polygon(
+		0 0,
+		calc(100% - 14px) 0,
+		100% 14px,
+		100% 100%,
+		14px 100%,
+		0 calc(100% - 14px)
+	);
+}
+
+.clip-tab {
+	clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 12px) 100%, 0 100%);
+}
+
+.clip-notch-wrap {
+	display: inline-flex;
+	padding: 1px;
+	background: var(--gold-dim);
+	clip-path: polygon(
+		0 0,
+		calc(100% - 14px) 0,
+		100% 14px,
+		100% 100%,
+		14px 100%,
+		0 calc(100% - 14px)
+	);
+}
+
+.clip-notch-wrap > * {
+	flex: 1;
+}
+
+.clip-notch-wrap-sm {
+	display: inline-flex;
+	padding: 1px;
+	background: var(--gold-dim);
+	clip-path: polygon(
+		0 0,
+		calc(100% - 10px) 0,
+		100% 10px,
+		100% 100%,
+		10px 100%,
+		0 calc(100% - 10px)
+	);
+}
+
+.clip-notch-wrap-sm > * {
+	flex: 1;
+}
+
+.hex {
+	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.hex-flat {
+	clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.text-tarnished {
+	background: linear-gradient(
+		180deg,
+		var(--gold-light) 0%,
+		var(--gold-70) 45%,
+		var(--gold-dark) 100%
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/*.page-hero-title {*/
+/*	margin: 0;*/
+/*	font-family: var(--font-sans);*/
+/*	font-size: var(--text-3xl);*/
+/*	font-weight: 900;*/
+/*	text-transform: uppercase;*/
+/*	line-height: 0.86;*/
+/*	letter-spacing: -0.02em;*/
+/*	background: linear-gradient(*/
+/*		180deg,*/
+/*		var(--gold-light) 0%,*/
+/*		var(--gold-70) 45%,*/
+/*		var(--gold-dark) 100%*/
+/*	);*/
+/*	-webkit-background-clip: text;*/
+/*	background-clip: text;*/
+/*	color: transparent;*/
+/*	text-shadow: 0 0 18px var(--gold-glow-55);*/
+/*}*/
+
+/*@media (min-width: 640px) {*/
+/*	.page-hero-title {*/
+/*		font-size: 4.5rem;*/
+/*	}*/
+/*}*/
+
+.glow-gold {
+	box-shadow:
+		0 0 0 1px var(--gold-72-40),
+		0 0 24px var(--gold-72-25);
+}
+
+.glow-gold-text {
+	text-shadow: 0 0 18px var(--gold-glow-55);
+}
+
+.glow-rust {
+	box-shadow:
+		0 0 0 1px var(--rust-50),
+		0 0 22px var(--rust-30);
+}
+
+.grain::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 50;
+	opacity: 0.09;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scanlines::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 49;
+	mix-blend-mode: multiply;
+	background: repeating-linear-gradient(
+		0deg,
+		var(--black-14) 0px,
+		var(--black-14) 1px,
+		transparent 1px,
+		transparent 3px
+	);
+}
+
+.btn-primary {
+	position: relative;
+	overflow: hidden;
+	background: var(--bg-base);
+	color: var(--brown-2);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	clip-path: polygon(
+		0 0,
+		calc(100% - 14px) 0,
+		100% 14px,
+		100% 100%,
+		14px 100%,
+		0 calc(100% - 14px)
+	);
+}
+
+.btn-primary::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--gradient-gold);
+	opacity: 0.35;
+	z-index: 0;
+	transition: filter 0.2s ease;
+}
+
+.btn-primary:hover {
+	border-color: var(--gold);
+	box-shadow: inset 0 0 8px var(--warm-20);
+}
+
+.btn-primary:hover::after {
+	filter: brightness(1.2);
+}
+
+.btn-content {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: var(--space-sm);
+	align-items: center;
+	justify-content: center;
+}
+
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-sm) var(--space-xl);
+	background: transparent;
+	border: 1px solid var(--gold-72-50);
+	color: var(--muted-foreground);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	text-decoration: none;
+	transition:
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.btn-secondary:hover {
+	border-color: var(--gold);
+	color: var(--foreground);
+}
+
+.btn-secondary.destructive {
+	border-color: var(--choco-8);
+	color: var(--choco-6);
+}
+
+.btn-secondary.destructive:hover {
+	border-color: var(--choco-6);
+	color: var(--choco-5);
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 9999;
+	opacity: 0.04;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+	mix-blend-mode: overlay;
+}
+
+@keyframes spin-slow {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes popIn {
+	from {
+		opacity: 0;
+		transform: scale(0.65);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes pulse-glow {
+	0%,
+	100% {
+		box-shadow:
+			0 0 12px var(--warm-35),
+			inset 0 0 8px var(--warm-20);
+	}
+	50% {
+		box-shadow:
+			0 0 18px oklch(0.65 0.08 85 / 0.5),
+			inset 0 0 12px oklch(0.65 0.08 85 / 0.3);
+	}
 }

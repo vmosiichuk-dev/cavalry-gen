@@ -1,7 +1,27 @@
-export {};
-// TODO: Ukrainian Talisman table descriptions.
-// Key: 'tables.talisman.1' through 'tables.talisman.20'
-// Each entry: { name: string }
-//
-// Data from rulebook screenshot 7 (ОСОБИСТІ ДЕТАЛІ, right column).
-// See docs/01-TECHNICAL-DESIGN.md §7.4
+export type TalismanEntry = {
+	value: number;
+	name: string;
+};
+
+export const talisman: TalismanEntry[] = [
+	{ value: 1, name: 'Муміфікований палець немовляти-пророка' },
+	{ value: 2, name: 'Клапоть шкіри з витатуйованою молитвою' },
+	{ value: 3, name: 'Мемстік зі спогадом матері' },
+	{ value: 4, name: 'Бронзове лезо кинджала, піддане корозії' },
+	{ value: 5, name: 'Нитка силікатного намиста' },
+	{ value: 6, name: 'Затертий осколок рейкотронного стрижня' },
+	{ value: 7, name: 'Гральні кості, зроблені з хребців' },
+	{ value: 8, name: 'Картридж зі свідомістю предка' },
+	{ value: 9, name: 'Керамічна люлька' },
+	{ value: 10, name: "Маска зі сплаву з пам'яттю форми" },
+	{ value: 11, name: 'Намисто з мідних пластин із написами' },
+	{ value: 12, name: 'Дримба, що видає неймовірно низький звук' },
+	{ value: 13, name: 'Мішечок-оберіг з наномашинним пилом' },
+	{ value: 14, name: 'Різьблена нижня щелепа твого клона' },
+	{ value: 15, name: 'Сухоцвіт квітки-екстремофіла' },
+	{ value: 16, name: 'Надколоте штучне око з нефриту' },
+	{ value: 17, name: 'Пасмо волосся мерця' },
+	{ value: 18, name: 'Стрічка з іменами тих, кого ти втратив' },
+	{ value: 19, name: 'Статуетка для поклоніння вашої гілки геолінії' },
+	{ value: 20, name: 'Скринька з рідкісним насінням' },
+];

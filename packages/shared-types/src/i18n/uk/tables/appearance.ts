@@ -1,7 +1,27 @@
-export {};
-// TODO: Ukrainian Appearance table descriptions.
-// Key: 'tables.appearance.1' through 'tables.appearance.20'
-// Each entry: { trait: string }
-//
-// Data from rulebook screenshot 7 (ОСОБИСТІ ДЕТАЛІ, left column).
-// See docs/01-TECHNICAL-DESIGN.md §7.4
+export type AppearanceEntry = {
+	value: number;
+	trait: string;
+};
+
+export const appearance: AppearanceEntry[] = [
+	{ value: 1, trait: 'Мисливські племінні татуювання' },
+	{ value: 2, trait: 'Величезна родима пляма на обличчі' },
+	{ value: 3, trait: 'Болісно худий, але жилавий' },
+	{ value: 4, trait: 'Довге жирне волосся' },
+	{ value: 5, trait: 'Обвітрене, жорстке обличчя' },
+	{ value: 6, trait: 'Ритуальне кланове шрамування' },
+	{ value: 7, trait: 'Бойові маркування на склері' },
+	{ value: 8, trait: "Виснажене громаддя м'язів" },
+	{ value: 9, trait: 'Імплантовані в шкіру молитовні камінці' },
+	{ value: 10, trait: 'Фарфорово-бліда шкіра' },
+	{ value: 11, trait: 'Нездорово ідеальні риси обличчя' },
+	{ value: 12, trait: 'Руки вкриті опіками та струпами' },
+	{ value: 13, trait: 'Поголена голова з тавром' },
+	{ value: 14, trait: "Колись міцний, але м'якотілий" },
+	{ value: 15, trait: 'Занадто витончений і тендітний' },
+	{ value: 16, trait: 'Пронизливо-холодні сірі очі' },
+	{ value: 17, trait: 'Зламаний ніс та порвані вуха' },
+	{ value: 18, trait: 'Обличчя вкрите віспинами' },
+	{ value: 19, trait: 'Сплутані довгі коси' },
+	{ value: 20, trait: 'Немає живого місця від шрамів' },
+];
