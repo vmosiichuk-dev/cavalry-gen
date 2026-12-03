@@ -14,10 +14,6 @@
 	const visiblePrompts = $derived(
 		memoryPrompts.map((prompt, i) => ({ prompt, i })).filter(({ i }) => !lostIndices.includes(i))
 	);
-
-	// const filledCount = $derived(
-	// 	spectre.build.memories?.filter((m) => m && m.trim().length > 0).length ?? 0
-	// );
 </script>
 
 <div class="memories">
@@ -46,8 +42,6 @@
 			/>
 		{/each}
 	</div>
-
-<!--	<p class="memories__progress">{filledCount} / {memoryPrompts.length} спогадів записано</p>-->
 </div>
 
 <style>
@@ -92,14 +86,4 @@
 		flex-direction: column;
 		gap: var(--space-lg);
 	}
-
-	/*.memories__progress {*/
-	/*	font-family: var(--font-mono);*/
-	/*	font-size: 10px;*/
-	/*	font-weight: 600;*/
-	/*	text-transform: uppercase;*/
-	/*	letter-spacing: 0.18em;*/
-	/*	color: var(--muted-foreground);*/
-	/*	margin: 0;*/
-	/*}*/
 </style>

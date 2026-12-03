@@ -175,9 +175,6 @@
 			</div>
 		</div>
 	</Panel>
-
-	<!-- Actions -->
-	<!-- <PlayActions build={spectre.build} onSaveToLibrary={onSaveToLibrary} /> -->
 </div>
 
 <style>

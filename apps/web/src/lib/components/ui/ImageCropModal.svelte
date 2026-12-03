@@ -40,9 +40,6 @@
 
 			<div class="crop-modal__body">
 				<ImageCropper bind:this={cropperRef} {src} />
-<!--				<p class="crop-modal__hint">-->
-<!--					Перетягніть та збільште зображення, щоб обличчя опинилось у кадрі.-->
-<!--				</p>-->
 			</div>
 
 			<div class="crop-modal__actions">

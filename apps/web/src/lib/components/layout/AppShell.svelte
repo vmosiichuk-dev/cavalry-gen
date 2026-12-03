@@ -1,15 +1,12 @@
 <script lang="ts">
 	import { DiceOverlay } from '$lib/components/dice';
 	import { MobileNav } from '$lib/components/layout/index.js';
-	// import { NavRail } from '$lib/components/layout/index.js'; // desktop-only
 	import { AlertModal, Toast } from '$lib/components/ui/index.js';
 
 	let { children } = $props();
 </script>
 
 <div class="app-frame">
-	<!-- <NavRail /> --> <!-- desktop-only -->
-
 	<div class="app-shell">
 		<main class="app-shell__main">
 			{@render children()}

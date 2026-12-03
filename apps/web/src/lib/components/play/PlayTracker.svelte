@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronDown, ChevronUp, Minus, Plus } from '@lucide/svelte';
+	import { Minus, Plus } from '@lucide/svelte';
 	import gsap from 'gsap';
 	import { tick } from 'svelte';
 	import { Panel, PanelHeader, SlotBar } from '$lib/components/ui/index.js';
@@ -93,7 +93,6 @@
 	]);
 
 	let phraseDraft = $state('');
-	let registryOpen = $state(false);
 	let barEl = $state<HTMLDivElement | null>(null);
 	let inputEl = $state<HTMLInputElement | null>(null);
 	let overflowAnimating = $state(false);
@@ -479,14 +478,6 @@
 						/>
 					</div>
 
-					<!-- Warning Rule (Equipment Feature Block style) -->
-<!-- 					{#if alostasisCurrent >= 1} -->
-<!-- 						<div class="tracker-alostasis-cue"> -->
-<!-- &lt;!&ndash;											<span class="tracker-alostasis-cue__tag">!</span>&ndash;&gt; -->
-<!-- 							<span>Кожен пункт понад максимум, або не витрачений в пілотуванні, перетворюється на мітку Віддачі</span> -->
-<!-- 						</div> -->
-<!-- 					{/if} -->
-
 					<!-- Backlash Trigger (hidden while the pool is empty) -->
 					{#if alostasisCurrent > 0}
 						<button
@@ -526,48 +517,28 @@
 					<!-- Registry (Collapses completely when 0 phrases) -->
 					{#if alostasisPhrases.length > 0}
 						<div class="tracker-alostasis-registry">
-<!--							<button-->
-<!--								type="button"-->
-<!--								class="tracker-alostasis-registry__header"-->
-<!--								aria-expanded={registryOpen}-->
-<!--								onclick={() => (registryOpen = !registryOpen)}-->
-<!--							>-->
-<!--								<span class="tracker-alostasis-registry__title">-->
-<!--									Провали <span class="tracker-alostasis-registry__count">[{alostasisPhrases.length}]</span>-->
-<!--								</span>-->
-<!--								{#if registryOpen}-->
-<!--									<ChevronUp size={12} aria-hidden="true" />-->
-<!--								{:else}-->
-<!--									<ChevronDown size={12} aria-hidden="true" />-->
-<!--								{/if}-->
-<!--							</button>-->
-
-<!--							{#if registryOpen}-->
-<!--								<div class="tracker-alostasis-registry__body">-->
-									<ul class="tracker-alostasis-registry__list">
-										{#each alostasisPhrases as phrase, index}
-											{@const tail = splitTail(phrase)}
-											<li class="tracker-alostasis-registry__row" use:leader={phrase}>
-												<span class="tracker-alostasis-registry__index">
-													{String(index + 1).padStart(2, '0')}
-												</span>
-												<span class="tracker-alostasis-registry__phrase" title={phrase}>{tail.prefix}<span class="tracker-alostasis-registry__tail">{tail.tail}{'\u00A0'}<span class="tracker-alostasis-registry__action">
-													<span class="tracker-alostasis-registry__line" aria-hidden="true"></span>
-													<button
-														type="button"
-														class="tracker-alostasis-btn tracker-alostasis-btn--spend"
-														aria-label={`Списати пункт Алостазу: ${phrase}`}
-														disabled={transferring || actionPending}
-														onclick={() => askSpendAlostasis(index + 1)}
-													>
-														СПИСАТИ
-													</button>
-												</span></span></span>
-											</li>
-										{/each}
-									</ul>
-<!--								</div>-->
-							<!-- {/if} -->
+							<ul class="tracker-alostasis-registry__list">
+								{#each alostasisPhrases as phrase, index}
+									{@const tail = splitTail(phrase)}
+									<li class="tracker-alostasis-registry__row" use:leader={phrase}>
+										<span class="tracker-alostasis-registry__index">
+											{String(index + 1).padStart(2, '0')}
+										</span>
+										<span class="tracker-alostasis-registry__phrase" title={phrase}>{tail.prefix}<span class="tracker-alostasis-registry__tail">{tail.tail}{'\u00A0'}<span class="tracker-alostasis-registry__action">
+											<span class="tracker-alostasis-registry__line" aria-hidden="true"></span>
+											<button
+												type="button"
+												class="tracker-alostasis-btn tracker-alostasis-btn--spend"
+												aria-label={`Списати пункт Алостазу: ${phrase}`}
+												disabled={transferring || actionPending}
+												onclick={() => askSpendAlostasis(index + 1)}
+											>
+												СПИСАТИ
+											</button>
+										</span></span></span>
+									</li>
+								{/each}
+							</ul>
 						</div>
 					{/if}
 				</div>

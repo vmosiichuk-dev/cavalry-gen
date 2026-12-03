@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { SpectreBuild } from '@cavalry-gen/shared-types';
 	import { page } from '$app/state';
-	import { PageFooter, PageHeader } from '$lib/components/layout/index.js';
 	import SpectrePlayTab from '$lib/components/play/SpectrePlayTab.svelte';
 	import { spectreLibrary } from '$lib/stores/spectreLibrary.svelte.js';
 
@@ -20,13 +19,11 @@
 </svelte:head>
 
 <div class="play">
-<!--	<PageHeader />-->
 	{#if spectre}
 		<SpectrePlayTab {spectre} onSave={handleSave} />
 	{:else}
 		<p class="not-found">Спектра не знайдено.</p>
 	{/if}
-<!--	<PageFooter />-->
 </div>
 
 <style>

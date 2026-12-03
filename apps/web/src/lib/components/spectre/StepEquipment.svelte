@@ -22,8 +22,6 @@
 
 	const form = new EquipmentStepForm();
 
-	// const pickPlaceholder = $derived(`Оберіть ${EQUIPMENT_LABELS[form.activeType].toLowerCase()}`);
-
 	const baseline = EQUIPMENT_TABLES.baseline;
 	const BASELINE_SLOTS = baseline.reduce((sum, item) => sum + item.slots, 0);
 </script>

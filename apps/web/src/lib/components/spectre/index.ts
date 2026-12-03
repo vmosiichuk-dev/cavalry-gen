@@ -8,5 +8,4 @@ export { default as StepFormation } from './StepFormation.svelte';
 export { default as StepMemories } from './StepMemories.svelte';
 export { default as StepOrigin } from './StepOrigin.svelte';
 export { default as StepCharacteristics } from './StepStats.svelte';
-export { default as SubRollPrompt } from './SubRollPrompt.svelte';
 export { default as SummarySheet } from './SummarySheet.svelte';

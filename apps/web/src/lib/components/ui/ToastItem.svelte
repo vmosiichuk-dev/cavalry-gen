@@ -52,9 +52,7 @@
 	]}
 >
 	<div class="toast__content clip-notch">
-		<!--span class="toast__indicator"></span-->
 		<span class="toast__message">{toast.message}</span>
-		<!--span class="toast__indicator"></span-->
 	</div>
 </div>
 
