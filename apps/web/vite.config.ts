@@ -4,6 +4,14 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	// gsap@3.15 ships an ESM `index.js` with no `"type": "module"` in its
+	// package.json. Vercel's function loader resolves the bare `import "gsap"`
+	// emitted in SSR chunks to that file and parses it as CJS, throwing a
+	// SyntaxError on every request. Bundling it into the server output avoids
+	// the runtime import entirely.
+	ssr: {
+		noExternal: ['gsap'],
+	},
 	plugins: [
 		sveltekit({
 			adapter: adapter({
