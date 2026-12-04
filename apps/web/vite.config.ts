@@ -7,7 +7,7 @@ export default defineConfig({
 	plugins: [
 		sveltekit({
 			adapter: adapter({
-				runtime: 'nodejs24.x',
+				runtime: 'nodejs26.x',
 			}),
 			preprocess: vitePreprocess(),
 			// SvelteKit 3 replaced the built-in `$lib` alias with `#lib` (Node
