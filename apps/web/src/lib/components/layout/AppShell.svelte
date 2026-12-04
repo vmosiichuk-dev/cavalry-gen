@@ -7,7 +7,7 @@
 </script>
 
 <div class="app-frame">
-	<div class="app-shell">
+	<div class="app-shell" data-scroll-container>
 		<main class="app-shell__main">
 			{@render children()}
 		</main>

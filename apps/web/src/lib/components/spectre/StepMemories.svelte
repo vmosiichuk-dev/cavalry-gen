@@ -2,10 +2,11 @@
 	import { Button, MemoryCard } from '$lib/components/ui/index.js';
 	import { memoryPrompts } from '$lib/constants/spectre.js';
 	import { spectre } from '$lib/stores/spectreStore.svelte.js';
+	import { scrollToTop } from '$lib/utils/scroll.js';
 
 	const handleSkip = () => {
 		spectre.set.step(7);
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		scrollToTop();
 	};
 
 	const getMemory = (index: number): string => spectre.build.memories?.[index] ?? '';
