@@ -1,4 +1,22 @@
-// TODO: Ukrainian UI strings (common namespace).
-// See docs/01-TECHNICAL-DESIGN.md §7.2
-
-export const common = {};
+export const common = {
+	appTitle: 'Кавалерія — Генератор Персонажа',
+	next: 'Далі',
+	back: 'Назад',
+	roll: 'Кинути',
+	reset: 'Скинути',
+	save: 'Зберегти',
+	print: 'Друкувати',
+	copyUrl: 'Копіювати посилання',
+	digital: 'Цифровий',
+	physical: 'Фізичний',
+	male: 'Чоловіча',
+	female: 'Жіноча',
+	other: 'Інша',
+	choose: 'Обрати',
+	result: 'Результат',
+	subRoll: 'Додатковий кидок',
+	warning: 'Увага',
+	unknown: 'не відомо',
+	expand: 'Розгорнути',
+	collapse: 'Згорнути',
+};

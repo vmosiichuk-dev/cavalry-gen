@@ -1,12 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { rollD6, rollD66, rollD20, roll3d6, rollN } from './dice.js';
+import { roll2d6, roll3d6, rollD3, rollD6, rollD20, rollD66, rollN } from './dice.js';
 
 describe('dice utilities', () => {
+	describe('rollD3', () => {
+		it('returns a value between 1 and 3', () => {
+			const result = rollD3();
+			expect(result).toBeGreaterThanOrEqual(1);
+			expect(result).toBeLessThanOrEqual(3);
+		});
+	});
+
 	describe('rollD6', () => {
 		it('returns a value between 1 and 6', () => {
 			const result = rollD6();
 			expect(result).toBeGreaterThanOrEqual(1);
 			expect(result).toBeLessThanOrEqual(6);
+		});
+	});
+
+	describe('roll2d6', () => {
+		it('returns an array of two values between 1 and 6', () => {
+			const result = roll2d6();
+			expect(result).toHaveLength(2);
+			for (const die of result) {
+				expect(die).toBeGreaterThanOrEqual(1);
+				expect(die).toBeLessThanOrEqual(6);
+			}
 		});
 	});
 

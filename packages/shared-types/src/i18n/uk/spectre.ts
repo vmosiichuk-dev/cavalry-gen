@@ -1,4 +1,31 @@
-// TODO: Ukrainian wizard labels (spectre namespace).
-// See docs/01-TECHNICAL-DESIGN.md §7.2
-
-export const spectre = {};
+export const spectre = {
+	title: 'Генератор Спектра',
+	stepCharacteristics: 'Характеристики',
+	stepOrigin: 'Походження',
+	stepFormation: 'Становлення',
+	stepEquipment: 'Спорядження',
+	stepDetails: 'Особисті деталі',
+	summary: 'Підсумок',
+	som: 'Тіло',
+	mot: 'Рух',
+	koh: 'Розум',
+	emp: 'Емпатія',
+	culture: 'Культура',
+	craft: 'Ремесло',
+	formation: 'Становлення',
+	latch: 'Защіпка',
+	weapon: 'Зброя',
+	gear: 'Спорядження',
+	ps: 'ПС',
+	protection: 'Захист',
+	complexity: 'Складність',
+	gender: 'Стать',
+	name: "Ім'я",
+	appearance: 'Зовнішність',
+	talisman: 'Талісман',
+	nameOverride: "Власне ім'я",
+	freeText: 'Вільний опис',
+	squireName: "Ім'я зброєносця",
+	squireGender: 'Стать зброєносця',
+	playerName: "Ім'я гравця",
+};

@@ -1,4 +1,21 @@
-// TODO: Ukrainian PDF labels (pdf namespace).
-// See docs/01-TECHNICAL-DESIGN.md §7.2
-
-export const pdf = {};
+export const pdf = {
+	title: 'Лист Персонажа',
+	characteristics: 'Характеристики',
+	origin: 'Походження',
+	formation: 'Становлення',
+	equipment: 'Спорядження',
+	parameters: 'Параметри',
+	details: 'Особисті деталі',
+	name: "Ім'я",
+	culture: 'Культура',
+	craft: 'Ремесло',
+	appearance: 'Зовнішність',
+	talisman: 'Талісман',
+	ps: 'ПС',
+	protection: 'Захист',
+	complexity: 'Складність',
+	latch: 'Защіпка',
+	weapon: 'Зброя',
+	gear: 'Спорядження',
+	gender: 'Стать',
+};
