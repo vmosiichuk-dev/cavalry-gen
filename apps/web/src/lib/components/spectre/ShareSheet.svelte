@@ -75,7 +75,7 @@
 
 	.share__sheet {
 		position: fixed;
-		bottom: 0;
+		bottom: 50px;
 		left: 0;
 		right: 0;
 		background: var(--background);

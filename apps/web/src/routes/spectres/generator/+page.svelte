@@ -15,6 +15,7 @@
 	import { spectreLibrary } from '$lib/stores/spectreLibrary.svelte.js';
 	import { spectre } from '$lib/stores/spectreStore.svelte.js';
 	import { toastStore } from '$lib/stores/toastStore.svelte.js';
+	import { scrollToTop } from '$lib/utils/scroll.js';
 	import { encodeBuild } from '$lib/utils/urlState.js';
 
 	const safeReplaceState = (url: URL) => {
@@ -183,7 +184,7 @@
 	const goToStep = (step: number) => {
 		if (step >= 1 && step <= 7) {
 			spectre.set.step(step);
-			window.scrollTo({ top: 0, behavior: 'smooth' });
+			scrollToTop();
 		}
 	};
 
